@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truong - Profile</title>
+    
+    <!-- THÊM FAVICON (ICON TAB) -->
+    <link rel="icon" href="dead inside pic.webp" type="image/webp">
+
+    <!-- Font chữ -->
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Thư viện icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Onest', sans-serif;
+            background-color: #080808; 
+            color: #eeeeee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            cursor: crosshair;
+        }
+
+        /* --- LỚP ẢNH NỀN LÀM MỜ (BACKGROUND BLUR) --- */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background-image: url('halloween.webp'); 
+            background-size: cover;
+            background-position: center;
+            filter: blur(10px) brightness(0.6); 
+            transform: scale(1.1); 
+            z-index: -2; 
+        }
+
+        /* --- MÀN HÌNH CLICK TO ENTER --- */
+        #enter-screen {
+            position: fixed;
+            inset: 0;
+            background-color: #000000;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        
+        #enter-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .enter-text {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: flash 1.5s infinite;
+            font-family: monospace;
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+            50% { opacity: 0.3; text-shadow: none; }
+        }
+
+        /* --- NỘI DUNG CHÍNH --- */
+        .profile-container {
+            position: relative; /* Thêm cái này để ghim nút nhạc bên trong */
+            background: rgba(27, 27, 27, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            width: 90%;
+            max-width: 450px;
+            z-index: 1;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .name {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            text-shadow: 0 0 16px rgba(238, 238, 238, 0.5);
+        }
+
+        /* Typewriter Bio */
+        .bio {
+            font-size: 16px;
+            font-weight: 500;
+            color: rgba(238, 238, 238, 0.7);
+            margin-bottom: 30px;
+            font-family: monospace;
+            min-height: 20px;
+        }
+
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink { 
+            50% { opacity: 0; } 
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(238, 238, 238, 0.1);
+            border: 2px solid rgba(238, 238, 238, 0.05);
+            border-radius: 12px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(238, 238, 238, 0.2);
+            border-color: rgba(238, 238, 238, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px rgba(255,255,255,0.1);
+        }
+
+        /* --- NÚT BẬT/TẮT NHẠC (NẰM TRONG GÓC TRÁI KHUNG PROFILE) --- */
+        .music-toggle {
+            position: absolute; /* Đặt tuyệt đối so với khung profile-container */
+            top: 20px; 
+            left: 20px; 
+            z-index: 10; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px; /* Thu nhỏ lại chút cho tinh tế */
+            height: 40px;
+            background: rgba(238, 238, 238, 0.1);
+            border: 1px solid rgba(238, 238, 238, 0.1);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .music-toggle:hover {
+            background: rgba(238, 238, 238, 0.2);
+            border-color: rgba(238, 238, 238, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 0 10px rgba(255,255,255,0.15);
+        }
+
+        /* Hiệu ứng tuyết rơi */
+        .snowflakes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background-image: 
+                radial-gradient(4px 4px at 100px 50px, #fff, transparent),
+                radial-gradient(6px 6px at 200px 150px, #fff, transparent),
+                radial-gradient(3px 3px at 300px 250px, #fff, transparent),
+                radial-gradient(5px 5px at 400px 350px, #fff, transparent),
+                radial-gradient(4px 4px at 500px 100px, #fff, transparent);
+            background-size: 650px 650px;
+            animation: snow 10s linear infinite;
+        }
+
+        @keyframes snow {
+            0% { background-position: 0px 0px; }
+            100% { background-position: 500px 1000px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MÀN HÌNH CLICK TO ENTER -->
+    <div id="enter-screen">
+        <div class="enter-text">[ click to enter ]</div>
+    </div>
+
+    <!-- NHẠC NỀN -->
+    <audio id="bg-audio" loop>
+        <source src="2hollis-poster-boy-official-audio_ahuIF5QR.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="snowflakes"></div>
+
+    <div class="profile-container">
+        <!-- NÚT BẬT/TẮT NHẠC (Giờ đã nằm gọn trong khung) -->
+        <div class="music-toggle" id="music-toggle" title="Bật/Tắt nhạc">
+            <i class="fa-solid fa-volume-high" id="music-icon"></i>
+        </div>
+
+        <img src="dead inside pic.webp" alt="Avatar" class="avatar">
+        
+        <h1 class="name">Truong</h1>
+        
+        <!-- HIỆU ỨNG GÕ CHỮ -->
+        <div class="bio">
+            <span id="typewriter"></span><span class="cursor-blink">_</span>
+        </div>
+
+        <div class="social-links">
+            <a href="https://facebook.com/tasontruong" target="_blank" class="social-link" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://instagram.com/truongwf_tf" target="_blank" class="social-link" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://open.spotify.com/user/312qte6fkufwl6qqjco6ltswc25e" target="_blank" class="social-link" title="Spotify">
+                <i class="fab fa-spotify"></i>
+            </a>
+            <a href="https://tiktok.com/@truongwf_tf" target="_blank" class="social-link" title="TikTok">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://locket.cam/tr_not_found" target="_blank" class="social-link" title="Locket">
+                <i class="fa-solid fa-camera"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT CHO GIAO DIỆN -->
+    <script>
+        // Xử lý màn hình "Click to enter" và tự động phát nhạc
+        const enterScreen = document.getElementById('enter-screen');
+        const bgAudio = document.getElementById('bg-audio');
+        const musicToggle = document.getElementById('music-toggle');
+        const musicIcon = document.getElementById('music-icon');
+        
+        let isPlaying = false; 
+        
+        enterScreen.addEventListener('click', () => {
+            enterScreen.classList.add('hidden');
+            
+            if (bgAudio) {
+                bgAudio.volume = 0.3; 
+                let playPromise = bgAudio.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        isPlaying = true;
+                        musicIcon.className = 'fa-solid fa-volume-high'; 
+                    }).catch(error => {
+                        console.log("Trình duyệt chặn tự động phát nhạc:", error);
+                        isPlaying = false;
+                        musicIcon.className = 'fa-solid fa-volume-xmark'; 
+                    });
+                }
+            }
+        });
+
+        // Xử lý sự kiện click vào nút Bật/Tắt nhạc
+        musicToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                bgAudio.pause();
+                musicIcon.className = 'fa-solid fa-volume-xmark'; 
+                isPlaying = false;
+            } else {
+                bgAudio.play();
+                musicIcon.className = 'fa-solid fa-volume-high'; 
+                isPlaying = true;
+            }
+        });
+
+        // Hiệu ứng gõ chữ (Typewriter)
+        const words = ["YoungBoyMissHer", "Just chilling..."];
+        let i = 0;
+        let j = 0;
+        let currentWord = "";
+        let isDeleting = false;
+        const typeElement = document.getElementById('typewriter');
+
+        function typeEffect() {
+            currentWord = words[i];
+            
+            if (isDeleting) {
+                typeElement.textContent = currentWord.substring(0, j - 1);
+                j--;
+            } else {
+                typeElement.textContent = currentWord.substring(0, j + 1);
+                j++;
+            }
+
+            let typeSpeed = 100;
+            if (isDeleting) typeSpeed /= 2; 
+
+            if (!isDeleting && j === currentWord.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && j === 0) {
+                isDeleting = false;
+                i = (i + 1) % words.length;
+                typeSpeed = 500;
+            }
+            
+            setTimeout(typeEffect, typeSpeed);
+        }
+        
+        setTimeout(typeEffect, 1000);
+    </script>
+</body>
+</html>
